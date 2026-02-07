@@ -1,0 +1,44 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv
+venv/
+ENV/
+
+# Editor directories and files
+.vscode/
+.idea/
+
+# Jupyter
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+
+# Data and artifacts
+/data/processed/
+mlruns/
+/models/
+*.pkl
+*.joblib
+
+# DVC (DO NOT IGNORE)
+!.dvc
+!.dvc/*
+# DVC cache and temporary files (ignore cache, not .dvc metafiles)
+.dvc/cache/
+.dvc/tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+
+mlflow.db

@@ -1,0 +1,10 @@
+data:
+  raw: data/raw/german_credit_data.csv
+  processed: data/processed/processed.csv
+model:
+  n_estimators: 100
+  random_state: 42
+  test_size: 0.2
+  target_col: kredit
+mlflow:
+  experiment_name: credit-risk-mlops

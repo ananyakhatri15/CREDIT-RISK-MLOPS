@@ -1,0 +1,30 @@
+stages:
+  preprocess:
+    cmd: python -m src.stages.preprocess
+    deps:
+      - src/stages/preprocess.py
+      - src/data_load.py
+      - src/preprocess.py
+      - data/raw/german_credit_data.csv
+    outs:
+      - data/processed/processed.csv
+
+  train:
+    cmd: python -m src.stages.train_stage
+    deps:
+      - src/stages/train_stage.py
+      - src/features.py
+      - src/data_load.py
+      - data/processed/processed.csv
+    outs:
+      - models/model.joblib
+      - metrics/metrics.yaml
+
+  evaluate:
+    cmd: python -m src.stages.evaluate_stage
+    deps:
+      - src/stages/evaluate_stage.py
+      - models/model.joblib
+      - data/processed/processed.csv
+    outs:
+      - evaluation/evaluation.yaml

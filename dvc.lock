@@ -1,0 +1,74 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python -m src.stages.train_stage
+    deps:
+    - path: data/processed/processed.csv
+      hash: md5
+      md5: 7de6cc42914570bdb5fb2b4be75acc89
+      size: 47940
+    - path: src/data_load.py
+      hash: md5
+      md5: f71ba82b98057296d4fc4356d87dab45
+      size: 609
+    - path: src/features.py
+      hash: md5
+      md5: 5250ef0342db6dad4463785b2578ec1d
+      size: 338
+    - path: src/stages/train_stage.py
+      hash: md5
+      md5: f477e7f25bcb544440d575c0c0f79abe
+      size: 2215
+    outs:
+    - path: metrics/metrics.yaml
+      hash: md5
+      md5: 459d6de99bb19d19510449ccdf8beca1
+      size: 17
+    - path: models/model.joblib
+      hash: md5
+      md5: 5af0648f717600793ff13f8fbf99d20d
+      size: 2660409
+  preprocess:
+    cmd: python -m src.stages.preprocess
+    deps:
+    - path: data/raw/german_credit_data.csv
+      hash: md5
+      md5: 7de6cc42914570bdb5fb2b4be75acc89
+      size: 47940
+    - path: src/data_load.py
+      hash: md5
+      md5: f71ba82b98057296d4fc4356d87dab45
+      size: 609
+    - path: src/preprocess.py
+      hash: md5
+      md5: 483f2878b55a39ff380db5e14397c77b
+      size: 858
+    - path: src/stages/preprocess.py
+      hash: md5
+      md5: 92c84dcf7609fd25197b5a9137e434d6
+      size: 535
+    outs:
+    - path: data/processed/processed.csv
+      hash: md5
+      md5: 7de6cc42914570bdb5fb2b4be75acc89
+      size: 47940
+  evaluate:
+    cmd: python -m src.stages.evaluate_stage
+    deps:
+    - path: data/processed/processed.csv
+      hash: md5
+      md5: 7de6cc42914570bdb5fb2b4be75acc89
+      size: 47940
+    - path: models/model.joblib
+      hash: md5
+      md5: 5af0648f717600793ff13f8fbf99d20d
+      size: 2660409
+    - path: src/stages/evaluate_stage.py
+      hash: md5
+      md5: 8a72a73425a01e0a50fdd2bc70901917
+      size: 1063
+    outs:
+    - path: evaluation/evaluation.yaml
+      hash: md5
+      md5: 78515de6d57694b3222c1d2dfe1bd4a3
+      size: 17
